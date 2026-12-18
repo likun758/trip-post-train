@@ -12,7 +12,16 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # 仓库使用 SHA-256 对象格式，actions/checkout 只会初始化 SHA-1 仓库，拉取会失败，所以手动检出。
+      - name: Checkout (SHA-256 repository)
+        env:
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$REPO_URL"
+          git fetch -q --no-tags --depth 1 origin "$SHA"
+          git checkout -q FETCH_HEAD
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
