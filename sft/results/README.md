@@ -1,9 +1,8 @@
 # SFT 冷启动：评测与结果分析
 
-> **当前为历史结果**，来自本项目开源整理前的一次完整实验（Qwen3-4B-Instruct-2507，LoRA，checkpoint-420）。
-> 那次 SFT 的训练数据中 tool_call 是 Python 字面量格式（`{'name': ..., 'arguments': ...}`），
-> 现在的 `data/final/sft_train.jsonl` 已改为标准 JSON，与推理提示词和 RL 奖励插件一致。
-> 用新数据重新训练后，运行 `sft/eval_sft.sh` 会覆盖本目录下的结果。
+> 本目录是发布的 SFT 模型（Qwen3-4B-Instruct-2507，LoRA，checkpoint-420）的评测结果与训练记录。
+> 该模型训练时，轨迹中的 tool_call 是 Python 字面量格式（`{'name': ..., 'arguments': ...}`）；
+> 发布的 `data/final/sft_train.jsonl` 统一为标准 JSON，与推理提示词和 RL 奖励插件一致，用它训练的结果可能与本目录略有不同。
 
 ## 目录
 
@@ -18,11 +17,11 @@
 | `eval_stats.json` | 过程指标（`harness/eval_stats.py`）：闭环率、`<answer>` 闭合率、轮数、工具调用与失败分布 |
 | `training/` | 训练曲线 `sft_training.png`、去掉本地路径的 `logging.jsonl`、`training_summary.json` |
 
-历史预测文件中旧版 `around_search` 泄露的高德 key 已清除（`'key': '…', ` 片段被删去），其余内容未改动。
+预测文件中 `around_search` 返回里带出的高德 key 已清除（`'key': '…', ` 片段被删去），其余内容未改动。
 
 ## 复现
 
-训练与合并 LoRA 见[顶层 README](../../README.md#4-sft)。评测与分析：
+训练与合并 LoRA 见[顶层 README](../../README.md#3-sft-冷启动训练)。评测与分析：
 
 ```bash
 # 推理 base / SFT → 打分 → 过程指标（推理各需约 40 分钟 ~ 1 小时，transformers 后端）
@@ -73,7 +72,8 @@ SFT 明显更均衡，`route_planning` 151、`search` 126、`visit` 70、`train_
    SFT 模型平均 9.4 次、`visit` 占 9%，多出的调用并没有换来显著的分数提升。
 2. **质量提升不显著。** 平均 +0.28 分（+4.5%），但 bootstrap 95% 置信区间跨过 0；
    80 条测试样本下不能认为 SFT 在质量上显著优于基座。质量提升要看 RL 阶段（见 `rl/results/README.md`）。
-3. **历史结果的已知问题：**
-   - 训练数据的 tool_call 为 Python 字面量格式，推理提示词要求 JSON，依靠解析端的 `json_repair` 兼容；
-   - 评测时 `train_tickets_search` 工具存在 `logger` 未定义的 bug（`eval_stats.json` 中 SFT 的 8 次 `TOOL_ERROR: NameError`），当前代码已修复；
+3. **其他观察：**
+   - 训练轨迹的 tool_call 为 Python 字面量格式，而推理提示词要求 JSON；模型在评测中输出的 tool_call 均为合法 JSON，
+     其中约 10% 的 `arguments` 是 JSON 字符串而不是对象，解析端兼容这两种写法；
+   - `eval_stats.json` 中 SFT 的 8 次 `TOOL_ERROR: NameError` 来自评测时 `train_tickets_search` 工具内部未定义的 `logger`，与模型无关；
    - “No POI data available” 失败占比最高，主要是模型给 `poi_search`/`around_search` 传入了高德无法识别的地名或坐标。

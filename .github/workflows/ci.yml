@@ -22,7 +22,7 @@ jobs:
           git remote add origin "$REPO_URL"
           git fetch -q --no-tags --depth 1 origin "$SHA"
           git checkout -q FETCH_HEAD
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.12"
       - name: Check uv.lock is up to date

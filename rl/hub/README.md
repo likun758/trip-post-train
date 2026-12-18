@@ -24,14 +24,14 @@ tags:
 出发，在真实工具环境中做多轮工具调用的在线 RL（全参数）。基座为 Qwen3-4B-Instruct-2507。
 训练、推理与评测代码：[likun758/trip-post-train](https://github.com/likun758/trip-post-train)；数据：[timek/trip-post-train](https://huggingface.co/datasets/timek/trip-post-train)。
 
-*A Qwen3-4B travel-planning tool-use agent trained with multi-turn GRPO on top of an SFT cold start. Historical research release, non-commercial.*
+*A Qwen3-4B travel-planning tool-use agent trained with multi-turn GRPO on top of an SFT cold start. Research release, non-commercial.*
 
-> **历史版本，训练过程存在已知问题。** 这是项目开源整理前一次完整实验的 checkpoint-150，训练时：
-> 1. rollout 进程的工具目录配置错误，**42.8% 的工具返回失败**（绝大多数为工具加载失败），模型很多时候拿不到真实工具结果；
-> 2. RL prompt 中带入了参考轨迹（**prompt 泄露**），rollout 的探索空间被提前固定；
+> **解读结果前请注意训练记录中的三点**（checkpoint-150）：
+> 1. rollout 进程的工具目录配置有误，**42.8% 的工具返回失败**（绝大多数为工具加载失败），模型很多时候拿不到真实工具结果；
+> 2. RL prompt 中带有参考轨迹，rollout 的探索空间被提前固定；
 > 3. 总 reward 的上升大部分来自课程权重切换，质量奖励分项本身变化很小。
 >
-> 评测时工具正常，模型仍有稳定的质量提升（见下文），但这些提升不完全来自 RL 本身。代码已修复，重新训练的模型会以新的仓库或版本发布。
+> 评测时工具正常，模型有稳定的质量提升（见下文），但这些提升不完全来自 RL 本身。
 
 ## 模型信息
 

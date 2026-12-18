@@ -139,7 +139,7 @@ def parse_tag_tool_calls(content: str) -> tuple[list[dict[str, Any]], int]:
 
 _TOOL_RESPONSE_OPEN = "<tool_response>"
 _TOOL_RESPONSE_CLOSE = "</tool_response>"
-# 旧版 data_distill.py 中 `tool_args["params"] = tool_args` 造成的循环引用残留。
+# 部分蒸馏轨迹中 `tool_args["params"] = tool_args` 造成的循环引用残留。
 _CIRCULAR_PARAMS_RE = re.compile(r", 'params': \{\.\.\.\}")
 
 

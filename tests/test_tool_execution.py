@@ -70,7 +70,7 @@ def test_scheduler_uses_shared_execution(scheduler_plugin, run_react, tools_dir,
     monkeypatch.setenv("TOOL_LOOP_TOOLS_DIR", tools_dir)
     monkeypatch.setenv("TOOL_LOOP_TOOL_RESPONSE_MAX_CHARS", "10")
     scheduler = scheduler_plugin.TravelToolLoopScheduler(max_turns=13)
-    assert scheduler.route_poi_retry is True  # RL rollout 默认开启，与历史实验一致
+    assert scheduler.route_poi_retry is True  # RL rollout 默认开启，与发布结果的实验设置一致
 
     calls = [
         {"name": "route_planning", "arguments": {"origin": "天安门", "destination": "故宫"}},

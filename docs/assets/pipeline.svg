@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="396" viewBox="0 0 1000 396" role="img" aria-labelledby="title desc"><title id="title">trip-post-train 开发流程</title><desc id="desc">六个阶段：harness 环境准备、数据准备、SFT 冷启动训练、SFT 评测、GRPO 训练、GRPO 评测；harness 被后续阶段共用。</desc><style>
+.bg{fill:#ffffff}
+.t{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;fill:#1f2328}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;fill:#1f2328}
+.mu{fill:#59636e}
+.b{font-weight:600}
+.data{fill:#ddf4ff;stroke:#218bff}
+.sft{fill:#dafbe1;stroke:#2da44e}
+.rl{fill:#fff1e5;stroke:#e16f24}
+.ev{fill:#fbefff;stroke:#a475f9}
+.nt{fill:#f6f8fa;stroke:#8c959f}
+.wh{fill:#ffffff;stroke:#d1d9e0}
+.grp{fill:none;stroke:#8c959f;stroke-dasharray:5 4}
+.e{fill:none;stroke:#59636e;stroke-width:1.6}
+.ed{fill:none;stroke:#59636e;stroke-width:1.4;stroke-dasharray:5 4}
+.ah{fill:#59636e}
+.lane{fill:#f6f8fa}
+</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect width="1000" height="396" rx="12" class="bg"/><rect x="13" y="20" width="150" height="252" rx="10" class="nt" stroke-width="1.5"/>
+<line x1="13" y1="64" x2="163" y2="64" class="nt" stroke-width="1.2"/>
+<text x="88.0" y="48" class="t b" font-size="15" text-anchor="middle">① Harness 环境</text>
+<text x="88.0" y="92" class="t" font-size="12" text-anchor="middle">ReAct 推理循环</text>
+<text x="88.0" y="116" class="t" font-size="12" text-anchor="middle">8 个工具</text>
+<text x="88.0" y="140" class="t" font-size="12" text-anchor="middle">高德 · Firecrawl</text>
+<text x="88.0" y="164" class="t" font-size="12" text-anchor="middle">票务 LLM 模拟</text>
+<text x="88.0" y="188" class="t" font-size="12" text-anchor="middle">LLM-as-Judge</text>
+<rect x="23" y="204" width="130" height="24" rx="5" class="wh" stroke-width="1"/>
+<text x="88.0" y="221" class="m mu" font-size="11" text-anchor="middle">harness/</text>
+<text x="88.0" y="254" class="t b" font-size="12" text-anchor="middle">→ 后续阶段共用</text>
+<rect x="179" y="20" width="150" height="252" rx="10" class="data" stroke-width="1.5"/>
+<line x1="179" y1="64" x2="329" y2="64" class="data" stroke-width="1.2"/>
+<text x="254.0" y="48" class="t b" font-size="15" text-anchor="middle">② 数据准备</text>
+<text x="254.0" y="92" class="t" font-size="12" text-anchor="middle">306 种子问题</text>
+<text x="254.0" y="116" class="t" font-size="12" text-anchor="middle">扩增 → 1,831</text>
+<text x="254.0" y="140" class="t" font-size="12" text-anchor="middle">MiniMax-M2.7 蒸馏</text>
+<text x="254.0" y="164" class="t" font-size="12" text-anchor="middle">过滤 → 1,081 条</text>
+<text x="254.0" y="188" class="t" font-size="12" text-anchor="middle">切分 850/31/200/80</text>
+<rect x="189" y="204" width="130" height="24" rx="5" class="wh" stroke-width="1"/>
+<text x="254.0" y="221" class="m mu" font-size="11" text-anchor="middle">data/</text>
+<text x="254.0" y="254" class="t b" font-size="12" text-anchor="middle">→ 数据集 HF / MS</text>
+<rect x="345" y="20" width="150" height="252" rx="10" class="sft" stroke-width="1.5"/>
+<line x1="345" y1="64" x2="495" y2="64" class="sft" stroke-width="1.2"/>
+<text x="420.0" y="48" class="t b" font-size="15" text-anchor="middle">③ SFT 冷启动</text>
+<text x="420.0" y="92" class="t" font-size="12" text-anchor="middle">sft_train 850 条</text>
+<text x="420.0" y="116" class="t" font-size="12" text-anchor="middle">LoRA r128</text>
+<text x="420.0" y="140" class="t" font-size="12" text-anchor="middle">2 epoch · 4 GPU</text>
+<text x="420.0" y="164" class="t" font-size="12" text-anchor="middle">合并权重</text>
+<rect x="355" y="204" width="130" height="24" rx="5" class="wh" stroke-width="1"/>
+<text x="420.0" y="221" class="m mu" font-size="11" text-anchor="middle">sft/train_sft.sh</text>
+<text x="420.0" y="254" class="t b" font-size="12" text-anchor="middle">→ SFT 模型</text>
+<rect x="511" y="20" width="150" height="252" rx="10" class="ev" stroke-width="1.5"/>
+<line x1="511" y1="64" x2="661" y2="64" class="ev" stroke-width="1.2"/>
+<text x="586.0" y="48" class="t b" font-size="15" text-anchor="middle">④ SFT 评测</text>
+<text x="586.0" y="92" class="t" font-size="12" text-anchor="middle">test_final 80 条</text>
+<text x="586.0" y="116" class="t" font-size="12" text-anchor="middle">SFT vs base</text>
+<text x="586.0" y="140" class="t" font-size="12" text-anchor="middle">AB 相对打分</text>
+<text x="586.0" y="164" class="t" font-size="12" text-anchor="middle">过程指标</text>
+<rect x="521" y="204" width="130" height="24" rx="5" class="wh" stroke-width="1"/>
+<text x="586.0" y="221" class="m mu" font-size="11" text-anchor="middle">sft/eval_sft.sh</text>
+<text x="586.0" y="254" class="t b" font-size="12" text-anchor="middle">→ +4.5%（CI 含 0）</text>
+<rect x="677" y="20" width="150" height="252" rx="10" class="rl" stroke-width="1.5"/>
+<line x1="677" y1="64" x2="827" y2="64" class="rl" stroke-width="1.2"/>
+<text x="752.0" y="48" class="t b" font-size="15" text-anchor="middle">⑤ GRPO 训练</text>
+<text x="752.0" y="92" class="t" font-size="12" text-anchor="middle">rl 200 条问题</text>
+<text x="752.0" y="116" class="t" font-size="12" text-anchor="middle">每题 6 条轨迹</text>
+<text x="752.0" y="140" class="t" font-size="12" text-anchor="middle">多轮工具调度</text>
+<text x="752.0" y="164" class="t" font-size="12" text-anchor="middle">课程式奖励 · 8 GPU</text>
+<rect x="687" y="204" width="130" height="24" rx="5" class="wh" stroke-width="1"/>
+<text x="752.0" y="221" class="m mu" font-size="11" text-anchor="middle">rl/train_rl.sh</text>
+<text x="752.0" y="254" class="t b" font-size="12" text-anchor="middle">→ GRPO 模型</text>
+<rect x="843" y="20" width="150" height="252" rx="10" class="ev" stroke-width="1.5"/>
+<line x1="843" y1="64" x2="993" y2="64" class="ev" stroke-width="1.2"/>
+<text x="918.0" y="48" class="t b" font-size="15" text-anchor="middle">⑥ GRPO 评测</text>
+<text x="918.0" y="92" class="t" font-size="12" text-anchor="middle">vs base / SFT / 14B</text>
+<text x="918.0" y="116" class="t" font-size="12" text-anchor="middle">GPT + Gemini 裁判</text>
+<text x="918.0" y="140" class="t" font-size="12" text-anchor="middle">bootstrap 95% CI</text>
+<text x="918.0" y="164" class="t" font-size="12" text-anchor="middle">过程指标</text>
+<rect x="853" y="204" width="130" height="24" rx="5" class="wh" stroke-width="1"/>
+<text x="918.0" y="221" class="m mu" font-size="11" text-anchor="middle">rl/eval_rl.sh</text>
+<text x="918.0" y="254" class="t b" font-size="12" text-anchor="middle">→ vs 14B +17.3%</text>
+<path d="M164,42 L177,42" class="e" marker-end="url(#ah)"/>
+<path d="M330,42 L343,42" class="e" marker-end="url(#ah)"/>
+<path d="M496,42 L509,42" class="e" marker-end="url(#ah)"/>
+<path d="M662,42 L675,42" class="e" marker-end="url(#ah)"/>
+<path d="M828,42 L841,42" class="e" marker-end="url(#ah)"/>
+<rect x="13" y="316" width="980" height="56" rx="10" class="lane"/>
+<text x="503.0" y="340" class="t mu" font-size="12" text-anchor="middle">同一套 harness：数据蒸馏、SFT / GRPO 评测推理、GRPO rollout 调用相同的工具与解析逻辑</text>
+<text x="503.0" y="360" class="t mu" font-size="12" text-anchor="middle">评测在 test_final（80 条）上进行，各阶段的数据集合 id 互不重叠</text>
+<path d="M88.0,272 L88.0,316" class="ed"/>
+<path d="M254.0,316 L254.0,274" class="ed" marker-end="url(#ah)"/>
+<path d="M586.0,316 L586.0,274" class="ed" marker-end="url(#ah)"/>
+<path d="M752.0,316 L752.0,274" class="ed" marker-end="url(#ah)"/>
+<path d="M918.0,316 L918.0,274" class="ed" marker-end="url(#ah)"/></svg>

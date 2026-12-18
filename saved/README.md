@@ -41,4 +41,4 @@ saved/
 | 产物 | 生成方式 | 公开版本 |
 |---|---|---|
 | 蒸馏轨迹 `train_expansion/`、`test/` | `python data/data_distill.py`（需要教师模型和工具 API） | 清洗后的结果见数据集的 `clean/`、`final/`（`bash data/download.sh`） |
-| SFT / GRPO 训练输出 | `sft/train_sft.sh`、`sft/merge_lora.sh`、`rl/rollout.sh` + `rl/train_rl.sh` | 历史实验的训练日志和曲线见 `sft/results/training/`、`rl/results/training/` |
+| SFT / GRPO 训练输出 | `sft/train_sft.sh`、`sft/merge_lora.sh`、`rl/rollout.sh` + `rl/train_rl.sh` | 发布结果的训练日志和曲线见 `sft/results/training/`、`rl/results/training/` |

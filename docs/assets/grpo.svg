@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-labelledby="title desc"><title id="title">GRPO 训练循环</title><desc id="desc">rollout 服务用 vLLM 多轮生成并执行工具，每个 prompt 得到 6 条轨迹；5 个规则奖励与 LLM 质量打分按课程加权；训练进程计算组内优势、更新策略并同步回 vLLM。</desc><style>
+.bg{fill:#ffffff}
+.t{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;fill:#1f2328}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;fill:#1f2328}
+.mu{fill:#59636e}
+.b{font-weight:600}
+.data{fill:#ddf4ff;stroke:#218bff}
+.sft{fill:#dafbe1;stroke:#2da44e}
+.rl{fill:#fff1e5;stroke:#e16f24}
+.ev{fill:#fbefff;stroke:#a475f9}
+.nt{fill:#f6f8fa;stroke:#8c959f}
+.wh{fill:#ffffff;stroke:#d1d9e0}
+.grp{fill:none;stroke:#8c959f;stroke-dasharray:5 4}
+.e{fill:none;stroke:#59636e;stroke-width:1.6}
+.ed{fill:none;stroke:#59636e;stroke-width:1.4;stroke-dasharray:5 4}
+.ah{fill:#59636e}
+.lane{fill:#f6f8fa}
+</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect width="1000" height="540" rx="12" class="bg"/><rect x="16" y="16" width="420" height="508" rx="12" class="grp"/>
+<text x="32" y="40" class="t mu b" font-size="13" text-anchor="start">Rollout 服务 · rl/rollout.sh · GPU 0,1</text>
+<rect x="40" y="60" width="372" height="52" rx="8" class="data" stroke-width="1.5"/>
+<text x="226.0" y="90.147" class="t b" font-size="13" text-anchor="middle">rl.jsonl · 200 条 prompt（只有问题）</text>
+<rect x="40" y="140" width="170" height="70" rx="8" class="rl" stroke-width="1.5"/>
+<text x="125.0" y="171.49099999999999" class="t b" font-size="14" text-anchor="middle">vLLM 生成</text>
+<text x="125.0" y="188.65900000000002" class="t mu" font-size="11" text-anchor="middle">温度 0.9 · 每轮 ≤5k token</text>
+<rect x="242" y="140" width="170" height="70" rx="8" class="rl" stroke-width="1.5"/>
+<text x="327.0" y="171.49099999999999" class="t b" font-size="14" text-anchor="middle">解析 &lt;tool_call&gt;</text>
+<text x="327.0" y="188.65900000000002" class="m mu" font-size="11" text-anchor="middle">parse_tool_calls</text>
+<rect x="242" y="250" width="170" height="70" rx="8" class="rl" stroke-width="1.5"/>
+<text x="327.0" y="281.491" class="t b" font-size="14" text-anchor="middle">执行工具</text>
+<text x="327.0" y="298.659" class="t mu" font-size="11" text-anchor="middle">与推理共用 harness</text>
+<rect x="40" y="250" width="170" height="70" rx="8" class="rl" stroke-width="1.5"/>
+<text x="125.0" y="281.491" class="t b" font-size="14" text-anchor="middle">追加工具结果</text>
+<text x="125.0" y="298.659" class="t mu" font-size="11" text-anchor="middle">role: tool · 超长截断</text>
+<path d="M125,112 L125,138" class="e" marker-end="url(#ah)"/>
+<path d="M210,175 L240,175" class="e" marker-end="url(#ah)"/>
+<path d="M327,210 L327,248" class="e" marker-end="url(#ah)"/>
+<path d="M242,285 L212,285" class="e" marker-end="url(#ah)"/>
+<path d="M125,250 L125,212" class="e" marker-end="url(#ah)"/>
+<rect x="104.5" y="225" width="41.0" height="16" class="bg"/>
+<text x="125" y="236" class="t mu" font-size="11" text-anchor="middle">下一轮</text>
+<rect x="40" y="346" width="372" height="140" rx="8" class="wh" stroke-width="1.2"/>
+<text x="56" y="370" class="t b" font-size="12" text-anchor="start">多轮调度器 tooluse_multi_turn_scheduler.py</text>
+<text x="56" y="396" class="t mu" font-size="12" text-anchor="start">· 先调用工具，再给最终 &lt;answer&gt;</text>
+<text x="56" y="418" class="t mu" font-size="12" text-anchor="start">· 重复的工具调用：提示模型换工具或直接作答</text>
+<text x="56" y="440" class="t mu" font-size="12" text-anchor="start">· 第 12 轮起强制作答，最多 13 轮</text>
+<text x="56" y="462" class="t mu" font-size="12" text-anchor="start">· 工具出错时把错误信息返回给模型，不中断轨迹</text>
+<rect x="470" y="16" width="262" height="508" rx="12" class="grp"/>
+<text x="486" y="40" class="t mu b" font-size="13" text-anchor="start">奖励 · 课程式加权</text>
+<rect x="486" y="56" width="230" height="56" rx="8" class="nt" stroke-width="1.5"/>
+<text x="601.0" y="80.172" class="t b" font-size="13" text-anchor="middle">每个 prompt 6 条完整轨迹</text>
+<text x="601.0" y="96.93399999999998" class="t mu" font-size="11" text-anchor="middle">以 &lt;answer&gt; 结束或达到轮数上限</text>
+<path d="M412,160 L452,160 L452,84 L484,84" class="e" marker-end="url(#ah)"/>
+<rect x="486" y="124" width="230" height="28" rx="6" class="sft" stroke-width="1.2"/>
+<text x="500" y="143" class="t" font-size="12" text-anchor="start">过程</text>
+<text x="702" y="143" class="t mu" font-size="11" text-anchor="end">规则</text>
+<rect x="486" y="158" width="230" height="28" rx="6" class="sft" stroke-width="1.2"/>
+<text x="500" y="177" class="t" font-size="12" text-anchor="start">工具 schema</text>
+<text x="702" y="177" class="t mu" font-size="11" text-anchor="end">规则</text>
+<rect x="486" y="192" width="230" height="28" rx="6" class="sft" stroke-width="1.2"/>
+<text x="500" y="211" class="t" font-size="12" text-anchor="start">工具效率</text>
+<text x="702" y="211" class="t mu" font-size="11" text-anchor="end">规则</text>
+<rect x="486" y="226" width="230" height="28" rx="6" class="sft" stroke-width="1.2"/>
+<text x="500" y="245" class="t" font-size="12" text-anchor="start">answer 标签</text>
+<text x="702" y="245" class="t mu" font-size="11" text-anchor="end">规则</text>
+<rect x="486" y="260" width="230" height="28" rx="6" class="sft" stroke-width="1.2"/>
+<text x="500" y="279" class="t" font-size="12" text-anchor="start">阶段感知</text>
+<text x="702" y="279" class="t mu" font-size="11" text-anchor="end">规则</text>
+<rect x="486" y="300" width="230" height="62" rx="8" class="ev" stroke-width="1.5"/>
+<text x="601.0" y="327.172" class="t b" font-size="13" text-anchor="middle">LLM 质量打分</text>
+<text x="601.0" y="343.934" class="t mu" font-size="11" text-anchor="middle">对比 rl_gold · DeepSeek-V4-Flash</text>
+<rect x="486" y="380" width="230" height="106" rx="8" class="wh" stroke-width="1.2"/>
+<text x="500" y="402" class="t b" font-size="12" text-anchor="start">质量打分的权重</text>
+<text x="500" y="428" class="m mu" font-size="12" text-anchor="start">step 0–30</text>
+<text x="702" y="428" class="m b" font-size="12" text-anchor="end">0.60</text>
+<text x="500" y="450" class="m mu" font-size="12" text-anchor="start">step 30–70</text>
+<text x="702" y="450" class="m b" font-size="12" text-anchor="end">0.70</text>
+<text x="500" y="472" class="m mu" font-size="12" text-anchor="start">step 70–200</text>
+<text x="702" y="472" class="m b" font-size="12" text-anchor="end">0.75</text>
+<rect x="766" y="16" width="218" height="508" rx="12" class="grp"/>
+<text x="782" y="40" class="t mu b" font-size="13" text-anchor="start">训练 · rl/train_rl.sh</text>
+<text x="782" y="60" class="t mu" font-size="12" text-anchor="start">GPU 2–7 · DeepSpeed ZeRO-3</text>
+<rect x="782" y="76" width="186" height="58" rx="8" class="nt" stroke-width="1.5"/>
+<text x="875.0" y="101.172" class="t b" font-size="13" text-anchor="middle">参考模型 = SFT 模型</text>
+<text x="875.0" y="117.93399999999998" class="t mu" font-size="11" text-anchor="middle">KL 系数 β 0.04</text>
+<rect x="782" y="212" width="186" height="62" rx="8" class="nt" stroke-width="1.5"/>
+<text x="875.0" y="239.49099999999999" class="t b" font-size="14" text-anchor="middle">加权总奖励</text>
+<text x="875.0" y="256.659" class="t mu" font-size="11" text-anchor="middle">6 个分项按阶段加权</text>
+<rect x="782" y="296" width="186" height="62" rx="8" class="sft" stroke-width="1.5"/>
+<text x="875.0" y="323.491" class="t b" font-size="14" text-anchor="middle">组内相对优势</text>
+<text x="875.0" y="340.659" class="t mu" font-size="11" text-anchor="middle">同一 prompt 的 6 条比较</text>
+<rect x="782" y="380" width="186" height="62" rx="8" class="sft" stroke-width="1.5"/>
+<text x="875.0" y="407.491" class="t b" font-size="14" text-anchor="middle">GRPO 更新（含 KL 项）</text>
+<text x="875.0" y="424.659" class="t mu" font-size="11" text-anchor="middle">全参数 · lr 1e-6 · ε 0.2</text>
+<rect x="782" y="464" width="186" height="50" rx="8" class="rl" stroke-width="1.5"/>
+<text x="875.0" y="493.147" class="t b" font-size="13" text-anchor="middle">同步权重到 vLLM</text>
+<path d="M724,124 L730,124 L730,362 L724,362" class="e"/>
+<path d="M730,243 L780,243" class="e" marker-end="url(#ah)"/>
+<path d="M968,105 L978,105 L978,411 L970,411" class="ed" marker-end="url(#ah)"/>
+<path d="M875,274 L875,294" class="e" marker-end="url(#ah)"/>
+<path d="M875,358 L875,378" class="e" marker-end="url(#ah)"/>
+<path d="M875,442 L875,462" class="e" marker-end="url(#ah)"/>
+<path d="M875,514 L875,532 L226,532 L226,526" class="ed" marker-end="url(#ah)"/>
+<rect x="485.3" y="525" width="149.5" height="16" class="bg"/>
+<text x="560" y="536" class="t mu" font-size="11" text-anchor="middle">下一步 rollout 使用新策略</text></svg>

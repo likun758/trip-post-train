@@ -23,10 +23,9 @@ tags:
 它是 GRPO 模型 [trip-post-train-Qwen3-4B-GRPO](https://huggingface.co/timek/trip-post-train-Qwen3-4B-GRPO) 的初始模型。
 训练、推理与评测代码：[likun758/trip-post-train](https://github.com/likun758/trip-post-train)；数据：[timek/trip-post-train](https://huggingface.co/datasets/timek/trip-post-train)。
 
-*A Qwen3-4B-Instruct-2507 model fine-tuned (LoRA, merged) on multi-turn tool-use trajectories for Chinese travel planning. Historical research release, non-commercial.*
+*A Qwen3-4B-Instruct-2507 model fine-tuned (LoRA, merged) on multi-turn tool-use trajectories for Chinese travel planning. Research release, non-commercial.*
 
-> **历史版本。** 这是项目开源整理前一次完整实验的产物。那次 SFT 的训练数据中 tool_call 为 Python 字面量格式
-> （现在发布的数据集已改为标准 JSON）；评测中模型实际输出的 tool_call 均为合法 JSON。用修复后的数据重新训练的模型会以新的仓库或版本发布。
+> 训练该模型时，轨迹中的 tool_call 为 Python 字面量格式（发布的数据集统一为标准 JSON）；评测中模型实际输出的 tool_call 均为合法 JSON。
 
 ## 模型信息
 

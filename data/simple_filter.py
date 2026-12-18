@@ -36,7 +36,7 @@ from langdetect.lang_detect_exception import LangDetectException
 # langdetect 默认带随机性，固定种子保证结果可复现。
 DetectorFactory.seed = 0
 
-# 旧版 tool_around_search.py 会把高德 key 写进 "No POI data available for {...}" 的返回里。
+# 部分蒸馏轨迹中，around_search 的 "No POI data available for {...}" 返回里带有高德 key。
 LEAKED_AMAP_KEY_RE = re.compile(r"'key': '[0-9a-f]{32}', ")
 
 

@@ -54,7 +54,7 @@ configs:
 
 中文出行规划场景下的多轮工具调用（ReAct）轨迹数据，用于对 Qwen3-4B-Instruct-2507 做 SFT 冷启动与 GRPO 强化学习。
 代码、训练脚本与评测见 GitHub：[likun758/trip-post-train](https://github.com/likun758/trip-post-train)。
-用本数据训练的模型（历史版本）：[trip-post-train-Qwen3-4B-SFT](https://huggingface.co/timek/trip-post-train-Qwen3-4B-SFT)、[trip-post-train-Qwen3-4B-GRPO](https://huggingface.co/timek/trip-post-train-Qwen3-4B-GRPO)。
+用本数据训练的模型：[trip-post-train-Qwen3-4B-SFT](https://huggingface.co/timek/trip-post-train-Qwen3-4B-SFT)、[trip-post-train-Qwen3-4B-GRPO](https://huggingface.co/timek/trip-post-train-Qwen3-4B-GRPO)。
 
 *Multi-turn tool-use trajectories for a Chinese travel-planning agent, distilled from MiniMax-M2.7 with 8 real/mocked tools,
 filtered by rules and LLM-as-Judge, and split for SFT, GRPO and evaluation. Code: [likun758/trip-post-train](https://github.com/likun758/trip-post-train).*

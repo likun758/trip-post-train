@@ -1,9 +1,10 @@
 [project]
 name = "trip-post-train"
 version = "0.1.0"
-description = "Post-training (SFT + RL) a Qwen travel-planning agent with tool use: data distillation, filtering, and a ReAct inference harness."
+description = "SFT + multi-turn tool-use GRPO for a Chinese travel-planning agent on Qwen3-4B: tool harness, data distillation, training and LLM-as-judge evaluation."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
 dependencies = [
     # Agent / tools
     "qwen-agent==0.0.34",
@@ -31,6 +32,10 @@ dependencies = [
     "soundfile>=0.14.0",
     "python-dateutil>=4.0.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/likun758/trip-post-train"
+Dataset = "https://huggingface.co/datasets/timek/trip-post-train"
 
 [project.optional-dependencies]
 # vLLM 推理后端（harness/run_react.py --infer_backend vllm），仅支持 Linux + CUDA。

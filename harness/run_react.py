@@ -343,7 +343,7 @@ async def execute_tool_call(
     """执行一次工具调用，推理（run_single）与 RL 调度器共用；任何异常都转成 TOOL_ERROR 文本返回给模型。
 
     route_poi_retry：调用 route_planning 后，起终点为地名时用 poi_search 查坐标重新规划，并以重试结果为准。
-    RL rollout 默认开启（TOOL_LOOP_ROUTE_POI_RETRY=1），推理默认关闭（--route_poi_retry），与历史实验一致。
+    RL rollout 默认开启（TOOL_LOOP_ROUTE_POI_RETRY=1），推理默认关闭（--route_poi_retry），与发布结果的实验设置一致。
     """
     if not fn:
         return "TOOL_ERROR: missing function name"
