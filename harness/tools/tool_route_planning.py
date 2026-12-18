@@ -23,7 +23,7 @@ async def get_citycode(location: str):
 
     try:
         citycode = result["regeocode"]["addressComponent"]["citycode"]
-    except:
+    except (KeyError, TypeError):
         citycode = None
 
     return citycode

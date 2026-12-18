@@ -12,13 +12,13 @@ from swift.rollout import MultiTurnScheduler, multi_turns
 # 仓库根目录：rl/plugins/<this file> -> parents[2]
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # harness/run_react.py 同时是推理脚本和 RL 插件共用的解析/工具执行库。
-RUN_TOOL_LOOP_INFER_PATH = os.getenv('TOOL_LOOP_RUN_REACT_PATH', str(REPO_ROOT / 'harness' / 'run_react.py'))
+RUN_REACT_PATH = os.getenv('TOOL_LOOP_RUN_REACT_PATH', str(REPO_ROOT / 'harness' / 'run_react.py'))
 
 
 def _load_run_tool_loop_module():
-    spec = importlib.util.spec_from_file_location('run_tool_loop_scheduler_bridge', RUN_TOOL_LOOP_INFER_PATH)
+    spec = importlib.util.spec_from_file_location('run_tool_loop_scheduler_bridge', RUN_REACT_PATH)
     if spec is None or spec.loader is None:
-        raise RuntimeError(f'Unable to load tool loop helpers from {RUN_TOOL_LOOP_INFER_PATH}')
+        raise RuntimeError(f'Unable to load tool loop helpers from {RUN_REACT_PATH}')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -44,7 +44,7 @@ DEBUG = os.getenv('TOOL_LOOP_DEBUG', '0') == '1'
 
 class TravelToolLoopScheduler(MultiTurnScheduler):
     """
-    Multi-turn scheduler that mirrors `run_tool_loop_infer.py`:
+    Multi-turn scheduler that mirrors `harness/run_react.py`:
     parse tool calls, execute tools locally, append tool responses, then continue.
     """
 

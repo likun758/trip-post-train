@@ -222,7 +222,7 @@ def parse_tool_calls(text: str) -> List[Dict[str, Any]]:
         try:
             tool_calls = _flatten([json.loads(k) for k in raw_tools])
             return _normalize_calls(tool_calls)
-        except:
+        except Exception:
             try:
                 tool_calls = _flatten([json_repair.loads(k) for k in raw_tools])
                 tool_calls = [k for k in tool_calls if isinstance(k, dict)]
@@ -232,7 +232,7 @@ def parse_tool_calls(text: str) -> List[Dict[str, Any]]:
                     tool_calls = [json_repair.loads(k) for k in raw_tools]
                     tool_calls = [k for k in tool_calls if isinstance(k, dict)]
                 return _normalize_calls(tool_calls)
-            except:
+            except Exception:
                 # 模型的工具调用解析异常，返回空的工具调用。
                 return []
     # 基于 <tool_calls> 标签解析。

@@ -12,7 +12,7 @@ from swift.rewards import ORM, orms
 # 仓库根目录：rl/plugins/<this file> -> parents[2]
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # harness/run_react.py 同时是推理脚本和 RL 插件共用的解析/工具执行库。
-RUN_TOOL_LOOP_INFER_PATH = os.getenv('TOOL_LOOP_RUN_REACT_PATH', str(REPO_ROOT / 'harness' / 'run_react.py'))
+RUN_REACT_PATH = os.getenv('TOOL_LOOP_RUN_REACT_PATH', str(REPO_ROOT / 'harness' / 'run_react.py'))
 # 参考答案来自完整轨迹（data/final/rl_gold.jsonl），训练用的 rl.jsonl 只含 system + user。
 ANSWER_JUDGE_GOLD_DATASET_PATH = os.getenv(
     'ANSWER_JUDGE_GOLD_DATASET_PATH',
@@ -34,7 +34,7 @@ def _load_module(name: str, path: Path):
 JUDGE_TOOL_EXPLANATION = _load_module('harness_prompt_reward_bridge', REPO_ROOT / 'harness' / 'prompt.py').JUDGE_TOOL_EXPLANATION
 
 
-_RUN_TOOL_LOOP_MODULE = _load_module('run_tool_loop_infer_reward_bridge', Path(RUN_TOOL_LOOP_INFER_PATH))
+_RUN_TOOL_LOOP_MODULE = _load_module('run_react_reward_bridge', Path(RUN_REACT_PATH))
 parse_tool_calls = _RUN_TOOL_LOOP_MODULE.parse_tool_calls
 
 

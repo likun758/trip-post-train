@@ -53,7 +53,7 @@ hf download {{HF_REPO}} --local-dir saved/models/sft     # 或 modelscope downlo
 MODEL_DIR=saved/models/sft OUTPUT_PATH=saved/predictions/sft.jsonl bash harness/infer.sh
 ```
 
-**只看第一轮输出**（不执行工具，需要 transformers ≥ 4.56）：
+**只看第一轮输出**（不执行工具，需要 transformers ≥ 4.56 与 accelerate；读取数据集如提示无权限，先在数据集页面同意使用条款并 `hf auth login`）：
 
 ```python
 from datasets import load_dataset

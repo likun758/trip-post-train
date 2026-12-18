@@ -159,6 +159,8 @@ SFT_MODEL=saved/output/qwen3_4b_sft_merged bash sft/eval_sft.sh    # 推理 base
 同一问题下两个模型的完整轨迹交给裁判对比打分（过程 30% + 结果 70%，0–10 分），A/B 交换位置各打一次取平均，
 并报告配对 bootstrap 95% 置信区间；同时统计闭环率、`<answer>` 闭合率、轮数、工具调用与失败分布等过程指标。
 
+评测结果默认写入 `sft/results/`、`rl/results/`，会覆盖仓库中发布的结果；如需保留，用 `RESULTS_DIR`（GRPO 评测另需 `SFT_RESULTS_DIR`）指定其他目录。
+
 `test_final` 80 条，裁判 gpt-5.4-mini：
 
 | 对比 | base | SFT | 相对提升 | 95% CI（差值） | 胜 / 平 / 负 |

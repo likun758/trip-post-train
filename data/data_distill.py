@@ -217,7 +217,7 @@ class MultiTurnReactAgent(FnCallAgent):
                                 "arguments": json_repair.loads(item.function.arguments)
                             } for item in message.tool_calls
                         ]
-                    except:
+                    except Exception:
                         tool_calls = []
                         logger.warning(f"Parse tool_calls {message.tool_calls} failed")
                 tasks = [self.custom_call_tool(tool_call) for tool_call in tool_calls]
@@ -356,7 +356,7 @@ class MultiTurnReactAgent(FnCallAgent):
         elif isinstance(data, list):
             for item in data:
                 try:
-                    result = await self.run_agent(item, client, save_path=save_path)
+                    await self.run_agent(item, client, save_path=save_path)
                 except Exception as e:
                     logger.warning(
                         f"rollout question: {item['question']} failed: {type(e).__name__}: {e}"
