@@ -1,9 +1,11 @@
-# trip-post-train
+<h1 align="center">trip-post-train</h1>
 
-[![CI](https://github.com/likun758/trip-post-train/actions/workflows/ci.yml/badge.svg)](https://github.com/likun758/trip-post-train/actions/workflows/ci.yml)
-[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE)
-[![Data & Models: CC BY-NC 4.0](https://img.shields.io/badge/data%20%26%20models-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
-[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-trip--post--train-yellow)](https://huggingface.co/datasets/timek/trip-post-train)
+<p align="center">
+  <a href="https://github.com/likun758/trip-post-train/actions/workflows/ci.yml"><img src="https://github.com/likun758/trip-post-train/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-Apache--2.0-blue" alt="Code: Apache-2.0"></a>
+  <a href="https://creativecommons.org/licenses/by-nc/4.0/"><img src="https://img.shields.io/badge/data%20%26%20models-CC%20BY--NC%204.0-lightgrey" alt="Data &amp; Models: CC BY-NC 4.0"></a>
+  <a href="https://huggingface.co/datasets/timek/trip-post-train"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dataset-trip--post--train-yellow" alt="Dataset"></a>
+</p>
 
 用 **SFT + 多轮工具调用 GRPO**，把 Qwen3-4B-Instruct-2507 后训练成会调用地图、搜索、天气、票务等工具的中文出行规划 Agent。
 仓库覆盖从工具环境、数据构建、训练到评测的完整流程，数据、模型权重和实验结果全部公开。
@@ -82,7 +84,7 @@ cp .env.example .env    # 按注释填写；.env 已被 .gitignore 忽略
 
 | 用途 | 变量 | 何时需要 |
 |---|---|---|
-| OpenAI 兼容接口 | `OPENAI_API_KEY`、`OPENAI_BASE_URL`、`SUMMARY_LLM_MODEL_ID`、`MOCK_LLM_MODEL_ID` | 推理 / RL rollout（网页摘要、票务模拟） |
+| OpenAI 兼容接口 | `OPENAI_API_KEY`、`OPENAI_BASE_URL`、`SUMMARY_LLM_MODEL_ID`、`MOCK_LLM_MODEL_ID` | 推理 / RL rollout（网页摘要、票务模拟）；问题扩增（模型名在 notebook 中，默认 `deepseek-v4-pro`） |
 | 工具 | `FIRECRAWL_API_KEY`、`AMAP_MAPS_API_KEY` | 推理 / RL rollout |
 | 裁判 | `LLM_JUDGE_*`（评测）、`JUDGE_*`（RL 质量奖励）、`JUDGE_MODEL_ID`（数据打分） | 评测、RL、数据清洗 |
 | 蒸馏 | `AGENT_MODEL_ID`、`AGENT_BASE_URL`、`AGENT_API_KEY` | 仅重新蒸馏数据时 |
@@ -129,7 +131,7 @@ MODEL_DIR=saved/models/grpo OUTPUT_PATH=saved/predictions/grpo.jsonl bash harnes
 bash data/download.sh                    # 从 Hugging Face 下载；国内网络用 SOURCE=modelscope bash data/download.sh
 ```
 
-数据由以下流程得到（`bash data/run_pipeline.sh` 可从种子问题重新构建，需要蒸馏和打分的 API key）：
+数据由以下流程得到。扩增（`data/data_expansion.ipynb`）和蒸馏（`data/data_distill.py`）需要单独运行，之后的过滤与切分由 `bash data/run_pipeline.sh` 串起来；各步需要的 API key 见上表：
 
 1. **扩增**：306 个种子问题（来自 Open-Travel）经 DeepSeek-V4-Pro 扩增到 1,831 个；
 2. **蒸馏**：MiniMax-M2.7 在第 1 步的真实工具环境中跑 ReAct，生成完整轨迹；

@@ -1,1 +1,1 @@
-PLACEHOLDER: 逐步训练日志（reward、各奖励分项、kl、num_turns 等），rl/analysis/plot_training.py 读取（由 bash rl/train_rl.sh（ms-swift rlhf --rlhf_type grpo） 生成；仓库中只是占位，不是真实内容）
+{"PLACEHOLDER": "逐步训练日志（reward、各奖励分项、kl、num_turns 等），rl/analysis/plot_training.py 读取（由 bash rl/train_rl.sh（ms-swift rlhf --rlhf_type grpo） 生成；仓库中只是占位，不是真实内容）"}

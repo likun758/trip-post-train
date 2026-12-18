@@ -1,1 +1,1 @@
-PLACEHOLDER: 每步 rollout 的 prompt / completion / reward（--log_completions），rl/analysis/inspect_rollouts.py 读取（由 bash rl/train_rl.sh（ms-swift rlhf --rlhf_type grpo） 生成；仓库中只是占位，不是真实内容）
+{"PLACEHOLDER": "每步 rollout 的 prompt / completion / reward（--log_completions），rl/analysis/inspect_rollouts.py 读取（由 bash rl/train_rl.sh（ms-swift rlhf --rlhf_type grpo） 生成；仓库中只是占位，不是真实内容）"}

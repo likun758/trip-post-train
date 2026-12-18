@@ -1,1 +1,1 @@
-PLACEHOLDER: 逐步训练日志（loss、token_acc、eval_loss 等），sft/analysis/plot_training.py 读取（由 bash sft/train_sft.sh（ms-swift sft） 生成；仓库中只是占位，不是真实内容）
+{"PLACEHOLDER": "逐步训练日志（loss、token_acc、eval_loss 等），sft/analysis/plot_training.py 读取（由 bash sft/train_sft.sh（ms-swift sft） 生成；仓库中只是占位，不是真实内容）"}

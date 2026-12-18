@@ -2,7 +2,7 @@
   "judge_model": "gpt-5.4-mini",
   "baseline": "rl/results/predictions/qwen3_14b.jsonl",
   "prediction": "rl/results/predictions/rl.jsonl",
-  "note": "历史结果：由原项目 llm_judge.py 的控制台输出转换而来；裁判模型名取自原脚本配置。SFT 使用旧版 Python 字面量 tool_call 格式数据训练；RL 训练时工具加载失败且 prompt 含参考轨迹，见同目录上级 README.md。",
+  "note": "由评测时 llm_judge.py 的控制台输出整理而来，裁判模型名取自评测配置；训练记录与结果解读见上级目录 README.md。",
   "judged_samples": 80,
   "prediction_mean": 6.8756,
   "reference_mean": 5.8606,
