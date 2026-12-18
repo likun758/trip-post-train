@@ -1,0 +1,59 @@
+{
+  "base": {
+    "samples": 80,
+    "answer_rate": 0.9875,
+    "answer_tag_rate": 0.9875,
+    "status": {
+      "answer": 79,
+      "max_turns": 1
+    },
+    "avg_turns": 6.275,
+    "avg_tool_calls": 5.675,
+    "no_tool_rate": 0.0,
+    "tool_response_fail_rate": 0.1278,
+    "tool_usage": {
+      "poi_search": 204,
+      "around_search": 73,
+      "route_planning": 59,
+      "search": 53,
+      "train_tickets_search": 27,
+      "flights_search": 18,
+      "weather_search": 12,
+      "visit": 8
+    },
+    "tool_failures": {
+      "No POI data available": 40,
+      "TOOL_ERROR: Exception": 17,
+      "<empty>": 1
+    }
+  },
+  "sft": {
+    "samples": 80,
+    "answer_rate": 1.0,
+    "answer_tag_rate": 1.0,
+    "status": {
+      "answer": 80
+    },
+    "avg_turns": 7.6,
+    "avg_tool_calls": 9.425,
+    "no_tool_rate": 0.0,
+    "tool_response_fail_rate": 0.0995,
+    "tool_usage": {
+      "poi_search": 169,
+      "route_planning": 151,
+      "search": 126,
+      "around_search": 114,
+      "visit": 70,
+      "train_tickets_search": 65,
+      "flights_search": 48,
+      "weather_search": 11
+    },
+    "tool_failures": {
+      "No POI data available": 40,
+      "TOOL_ERROR: Exception": 14,
+      "No results found": 12,
+      "TOOL_ERROR: NameError": 8,
+      "<empty>": 1
+    }
+  }
+}

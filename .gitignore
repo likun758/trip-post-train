@@ -1,0 +1,56 @@
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Model weights (download via pretrained/README.md) ----
+pretrained/**
+!pretrained/README.md
+!pretrained/*/
+!pretrained/*/*/
+!pretrained/**/.gitkeep
+
+# ---- Datasets (published on Hugging Face / ModelScope, download via data/download.sh) ----
+data/final/
+data/clean/
+data/.cache/
+
+# ---- Third-party framework (install with: uv sync --extra train) ----
+ms-swift/
+
+# ---- Runtime outputs ----
+logs/
+output/
+outputs/
+wandb/
+*.log
+# run_react.py 失败样本
+*.errors.jsonl
+
+# saved/ 只提交目录结构与占位文件（见 saved/README.md）；ms-swift 的真实运行目录是 v<数字>-<时间戳>，不会落在 vX-xxx 下。
+# 放在通用的 output/ 规则之后，才能重新放行 saved/output/。
+saved/**
+!saved/**/
+!saved/README.md
+!saved/**/.gitkeep
+!saved/output/*/vX-xxx/**
+
+# ---- OS / IDE ----
+.DS_Store
+.idea/
+.vscode/

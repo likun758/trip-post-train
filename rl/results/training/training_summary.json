@@ -1,0 +1,61 @@
+{
+  "steps": 167,
+  "curriculum_phase_steps": [
+    30,
+    70
+  ],
+  "reward": {
+    "first_10_mean": 0.4899,
+    "last_10_mean": 0.6038
+  },
+  "reward_std": {
+    "first_10_mean": 0.0605,
+    "last_10_mean": 0.0859
+  },
+  "num_turns": {
+    "first_10_mean": 6.9833,
+    "last_10_mean": 6.65
+  },
+  "completions/mean_length": {
+    "first_10_mean": 2678.6501,
+    "last_10_mean": 1885.3834
+  },
+  "kl": {
+    "first_10_mean": 0.0006,
+    "last_10_mean": 0.0059
+  },
+  "frac_reward_zero_std": {
+    "first_10_mean": 0.0,
+    "last_10_mean": 0.0
+  },
+  "reward_components": {
+    "process_step": {
+      "first_10_mean": 0.1292,
+      "last_10_mean": 0.2508
+    },
+    "tool_schema": {
+      "first_10_mean": 0.2305,
+      "last_10_mean": 0.25
+    },
+    "answer_tag": {
+      "first_10_mean": 0.2483,
+      "last_10_mean": 0.27
+    },
+    "stage_aware": {
+      "first_10_mean": 0.0967,
+      "last_10_mean": 0.1583
+    },
+    "tool_efficiency": {
+      "first_10_mean": 0.0616,
+      "last_10_mean": 0.0896
+    },
+    "llm_judge": {
+      "first_10_mean": 0.7175,
+      "last_10_mean": 0.7372
+    },
+    "mixed": {
+      "first_10_mean": 0.4899,
+      "last_10_mean": 0.6038
+    }
+  }
+}

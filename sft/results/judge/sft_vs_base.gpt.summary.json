@@ -1,0 +1,18 @@
+{
+  "judge_model": "gpt-5.4-mini",
+  "baseline": "sft/results/predictions/base.jsonl",
+  "prediction": "sft/results/predictions/sft.jsonl",
+  "note": "历史结果：由原项目 llm_judge.py 的控制台输出转换而来；裁判模型名取自原脚本配置。SFT 使用旧版 Python 字面量 tool_call 格式数据训练，见上级目录 README.md。",
+  "judged_samples": 80,
+  "prediction_mean": 6.5075,
+  "reference_mean": 6.2263,
+  "delta": 0.2812,
+  "relative_gain": 0.0452,
+  "win": 51,
+  "tie": 2,
+  "loss": 27,
+  "delta_ci95": [
+    -0.075,
+    0.625
+  ]
+}

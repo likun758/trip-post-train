@@ -1,0 +1,58 @@
+[project]
+name = "trip-post-train"
+version = "0.1.0"
+description = "Post-training (SFT + RL) a Qwen travel-planning agent with tool use: data distillation, filtering, and a ReAct inference harness."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Agent / tools
+    "qwen-agent==0.0.34",
+    "python-dotenv==1.2.2",
+    "json-repair==0.59.9",
+    "openai==2.32.0",
+    "httpx==0.28.1",
+    "requests>=2.31",
+    "beautifulsoup4==4.13.4",
+    "firecrawl-py==4.26.0",
+    "tiktoken==0.12.0",
+    "pydantic>=2.0",
+    # Data processing
+    "langdetect==1.0.9",
+    "tqdm>=4.66",
+    # 训练曲线 / rollout 统计图（sft/analysis、rl/analysis）
+    "matplotlib>=3.8",
+    # Model / training
+    "torch>=2.4",
+    "transformers>=4.56",
+    # 数据集 / 模型下载与发布（hf、modelscope 命令行，data/download.sh、data/publish_dataset.py、scripts/publish_model.py）
+    "huggingface-hub>=1.33",
+    "modelscope==1.36.0",
+    # qwen-agent 导入时需要，但其自身未声明这两个依赖
+    "soundfile>=0.14.0",
+    "python-dateutil>=4.0.0",
+]
+
+[project.optional-dependencies]
+# vLLM 推理后端（harness/run_react.py --infer_backend vllm），仅支持 Linux + CUDA。
+vllm = ["vllm>=0.8.5"]
+# SFT / GRPO 训练（sft/*.sh、rl/*.sh，DeepSpeed ZeRO 由 ms-swift 调用）。rl/plugins/ 依赖 swift.rollout、swift.rewards 等接口，
+# 需固定版本；GRPO 的 vLLM rollout 还需同时安装 vllm extra。
+train = ["ms-swift==4.2.0", "deepspeed==0.19.0"]
+
+[dependency-groups]
+# 单元测试（tests/）只需要这几个包，不需要 torch / GPU / API key：
+#   uv sync --only-group test && uv run --no-sync pytest
+test = [
+    "pytest>=8",
+    "json-repair==0.59.9",
+    "python-dotenv==1.2.2",
+    "openai==2.32.0",
+]
+dev = [
+    "jupyterlab>=4.6.3",
+    "ipykernel>=7.3.0",
+    "ipywidgets>=8.1.9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

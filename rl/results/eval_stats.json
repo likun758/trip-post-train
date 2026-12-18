@@ -1,0 +1,114 @@
+{
+  "base": {
+    "samples": 80,
+    "answer_rate": 0.9875,
+    "answer_tag_rate": 0.9875,
+    "status": {
+      "answer": 79,
+      "max_turns": 1
+    },
+    "avg_turns": 6.275,
+    "avg_tool_calls": 5.675,
+    "no_tool_rate": 0.0,
+    "tool_response_fail_rate": 0.1278,
+    "tool_usage": {
+      "poi_search": 204,
+      "around_search": 73,
+      "route_planning": 59,
+      "search": 53,
+      "train_tickets_search": 27,
+      "flights_search": 18,
+      "weather_search": 12,
+      "visit": 8
+    },
+    "tool_failures": {
+      "No POI data available": 40,
+      "TOOL_ERROR: Exception": 17,
+      "<empty>": 1
+    }
+  },
+  "sft": {
+    "samples": 80,
+    "answer_rate": 1.0,
+    "answer_tag_rate": 1.0,
+    "status": {
+      "answer": 80
+    },
+    "avg_turns": 7.6,
+    "avg_tool_calls": 9.425,
+    "no_tool_rate": 0.0,
+    "tool_response_fail_rate": 0.0995,
+    "tool_usage": {
+      "poi_search": 169,
+      "route_planning": 151,
+      "search": 126,
+      "around_search": 114,
+      "visit": 70,
+      "train_tickets_search": 65,
+      "flights_search": 48,
+      "weather_search": 11
+    },
+    "tool_failures": {
+      "No POI data available": 40,
+      "TOOL_ERROR: Exception": 14,
+      "No results found": 12,
+      "TOOL_ERROR: NameError": 8,
+      "<empty>": 1
+    }
+  },
+  "rl": {
+    "samples": 80,
+    "answer_rate": 1.0,
+    "answer_tag_rate": 1.0,
+    "status": {
+      "answer": 80
+    },
+    "avg_turns": 7.85,
+    "avg_tool_calls": 10.8,
+    "no_tool_rate": 0.0,
+    "tool_response_fail_rate": 0.1065,
+    "tool_usage": {
+      "poi_search": 239,
+      "route_planning": 197,
+      "search": 154,
+      "around_search": 145,
+      "train_tickets_search": 51,
+      "flights_search": 35,
+      "weather_search": 29,
+      "visit": 14
+    },
+    "tool_failures": {
+      "No POI data available": 54,
+      "TOOL_ERROR: Exception": 27,
+      "No results found": 9,
+      "<empty>": 2
+    }
+  },
+  "qwen3_14b": {
+    "samples": 80,
+    "answer_rate": 1.0,
+    "answer_tag_rate": 0.8,
+    "status": {
+      "answer": 80
+    },
+    "avg_turns": 2.975,
+    "avg_tool_calls": 4.525,
+    "no_tool_rate": 0.0,
+    "tool_response_fail_rate": 0.058,
+    "tool_usage": {
+      "poi_search": 212,
+      "route_planning": 46,
+      "train_tickets_search": 29,
+      "search": 26,
+      "around_search": 20,
+      "weather_search": 14,
+      "flights_search": 13,
+      "visit": 2
+    },
+    "tool_failures": {
+      "TOOL_ERROR: Exception": 11,
+      "No POI data available": 9,
+      "<empty>": 1
+    }
+  }
+}

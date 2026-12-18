@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Check uv.lock is up to date
+        run: uv lock --check
+      - name: Lint (syntax errors / undefined names)
+        run: uvx ruff check --select E9,F63,F7,F82 --target-version py312 harness data rl sft tests scripts
+      - name: Shell syntax
+        run: for f in $(git ls-files '*.sh'); do bash -n "$f"; done
+      - name: Unit tests (no GPU / API key needed)
+        run: |
+          uv sync --locked --only-group test
+          uv run --no-sync pytest -q

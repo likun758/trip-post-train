@@ -1,0 +1,9 @@
+{
+  "steps": 420,
+  "first_train_loss": 1.37955916,
+  "final_train_loss": 0.53920217,
+  "best_eval_loss": 0.61425877,
+  "best_eval_step": 420,
+  "final_eval_loss": 0.61425877,
+  "final_eval_token_acc": 0.83294636
+}
